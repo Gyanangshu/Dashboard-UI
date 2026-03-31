@@ -1,0 +1,144 @@
+import { useEffect, useRef, useState } from 'react'
+import { IoClose } from "react-icons/io5";
+import Button from "../ui/Button"
+
+const EmptyForms = {
+  name: '',
+  description: '',
+  store: 'Qdrant',
+  model: '',
+};
+
+const EmptyErrors = {
+  name: '',
+  store: '',
+  model: ''
+};
+
+const CreateSideBar = ({ isOpen, onClose, onSubmit }) => {
+  const [form, setForm] = useState(EmptyForms);
+  const [errors, setErrors] = useState(EmptyErrors);
+  const titleRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    //code's working fine. Might be an eslint error, will fix later
+    setForm(EmptyForms);
+    setErrors(EmptyErrors);
+
+    setTimeout(() => titleRef.current?.focus(), 50);
+  }, [isOpen])
+
+  // close on Escape
+  useEffect(() => {
+    const handler = (e) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', handler);
+    return () => document.removeEventListener('keydown', handler);
+  }, [onClose]);
+
+  // to prevent body scroll while open
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden'
+      : '';
+    return () => { document.body.style.overflow = '' }
+  }, [isOpen])
+
+  const handleChange = (field, e) => {
+    setForm((prev) => ({ ...prev, [field]: e.target.value }));
+
+    // clearing errors as user types
+    if (errors[field]) setErrors((prev) => ({ ...prev, [field]: '' }))
+  };
+
+  const validate = () => {
+    const err = { ...EmptyErrors };
+
+    if (!form.name.trim()) err.name = 'Name is required';
+    if (!form.store.trim()) err.store = 'Please, choose a store';
+    if (!form.model.trim()) err.model = 'Please, choose a model';
+
+    setErrors(err);
+    return !err.name && !err.store && !err.model
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    onSubmit({
+      name: form.name.trim(),
+      description: form.description.trim(),
+      store: form.store.trim(),
+      model: form.model.trim()
+    });
+  };
+
+  return (
+    <div
+      className={`fixed inset-0 z-50 transition-all duration-300 ${isOpen ? 'visible' : 'invisible'}`}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Create Knowledge Base"
+    >
+      {/* Backdrop */}
+      <div
+        onClick={onClose}
+        className={`absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0'}`}
+      />
+
+      {/* side bar main */}
+      <div
+        className={`absolute right-0 top-0 flex h-full w-full max-w-lg flex-col bg-white shadow-2xl transition-transform duration-300 ease-out rounded-l-xl ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
+      >
+        <div className="flex items-center justify-between border-b-2 border-(--color-border) py-4 px-6">
+          <div>
+            <h2 className="text-lg font-semibold text-gray-800">Create New Knowledge Base</h2>
+            <p className="text-sm text-(--text-foreground)">Best for quick answers from documents, websites and text files.</p>
+          </div>
+          <button
+            onClick={onClose}
+            aria-label="Close drawer"
+            className=" rounded-lg text-(--text-foreground) transition hover:bg-gray-200 hover:text-gray-700 cursor-pointer"
+          >
+            <IoClose size={18} />
+          </button>
+        </div>
+
+        <form className="flex flex-col justify-between flex-1 overflow-y-auto px-6 py-5 text-sm">
+          <div className='flex flex-col gap-5'>
+            <div className='flex flex-col gap-1.5'>
+              <label htmlFor="name" className='font-medium'>Name (Cannot be edited later) <span className="ml-1 text-red-500">*</span></label>
+              <input type="text" className='border border-(--color-border) rounded-lg py-2 px-3 focus:outline-2 focus:outline-(--color-primary)' placeholder='Name' />
+            </div>
+
+            <div className='flex flex-col gap-1.5'>
+              <label htmlFor="description" className='font-medium'>Description</label>
+              <textarea rows={4} className='border border-(--color-border) rounded-lg py-2 px-3 focus:outline-2 focus:outline-(--color-primary)' placeholder='Description' />
+            </div>
+
+            <div className='flex flex-col gap-1.5'>
+              <label htmlFor="name" className='font-medium'>Vector Store <span className="ml-1 text-red-500">*</span></label>
+              <select className='border border-(--color-border) rounded-lg py-2 px-3 focus:outline-2 focus:outline-(--color-primary)' >
+                <option value="Qdrant">Qdrant</option>
+              </select>
+            </div>
+
+            <div className='flex flex-col gap-1.5'>
+              <label htmlFor="name" className='font-medium'>LLM Embedding Model <span className="ml-1 text-red-500">*</span></label>
+              <select className='border border-(--color-border) rounded-lg py-2 px-3 focus:outline-2 focus:outline-(--color-primary)' >
+                <option value="text-embedding-ada-002">text-embedding-ada-002</option>
+              </select>
+            </div>
+          </div>
+
+          <div className='flex justify-end'>
+            <Button label={"Create"} style={"w-fit"} type={"submit"} onClick={handleSubmit}/>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  )
+}
+
+export default CreateSideBar
