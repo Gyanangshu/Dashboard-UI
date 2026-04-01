@@ -8,7 +8,9 @@ const App = () => {
   return (
     <BrowserRouter>
       <div className="flex flex-col h-screen overflow-hidden">
-        <Header />
+        <div className="hidden lg:block">
+          <Header />
+        </div>
         <Routes>
           <Route path="/" element={<AppLayout />}>
 

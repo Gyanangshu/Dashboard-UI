@@ -7,12 +7,12 @@ const Sidebar = ({ onNavClick }) => {
     `flex items-center gap-4 p-3 rounded-xl text-sm font-medium 
      transition-colors duration-150 group
      ${isActive
-      ? 'bg-[#edecfa] text-(--color-primary) border-l-4 border-(--color-secondary)'
+      ? 'bg-[#edecfa] text-(--color-primary) relative rounded-xl before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:h-2/5 before:w-0.5 before:bg-secondary before:rounded-full'
       : 'hover:bg-[#edecfa] hover:text-(--color-primary)'
     }`;
 
   return (
-    <aside className="flex flex-col h-full w-64 shrink-0 border-r-2 border-(--color-border)  py-8 px-4 gap-4 overflow-y-auto">
+    <aside className="bg-white flex flex-col h-full w-64 shrink-0 border-r-2 border-(--color-border) py-8 px-4 gap-4 overflow-y-auto">
       {/* PROJECT NavLinks */}
       <nav>
         <p className="text-xs font-semibold uppercase text-(--text-foreground) mb-2.5">

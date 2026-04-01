@@ -1,7 +1,7 @@
 import Logo from "/logo.svg";
-import { IoIosArrowDown } from "react-icons/io";
 import { BsBell } from "react-icons/bs";
 import SearchBar from "../ui/SearchBar";
+import Badge from "../ui/Badge";
 
 const Header = () => {
   return (
@@ -9,11 +9,7 @@ const Header = () => {
       <div className="flex items-center gap-3">
         <img className="h-7 w-8" src={Logo} alt="Logo" />
         <p className="text-2xl font-semibold text-white">Worcspace</p>
-        <div className="rounded-3xl bg-[#1b2f6c] h-fit py-0.5 ml-0.5">
-          <div className="text-sm font-medium text-white flex items-center gap-1 px-3">
-            Worcspace 1 <span><IoIosArrowDown /></span>
-          </div>
-        </div>
+        <Badge />
       </div>
 
       <div className="mr-32">

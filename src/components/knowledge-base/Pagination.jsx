@@ -6,11 +6,7 @@ const NavButton = ({ onClick, disabled, label, children }) => (
     onClick={onClick}
     disabled={disabled}
     aria-label={label}
-    className="flex h-8 w-8 items-center justify-center rounded-md border border-(--color-border)
-                 text-gray-500 transition-colors duration-150
-                 hover:border-primary hover:bg-primary-50 hover:text-primary
-                 disabled:cursor-not-allowed disabled:opacity-40
-                 disabled:hover:border-(--color-border) disabled:hover:bg-transparent disabled:hover:text-gray-500"
+    className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-(--color-border) text-gray-500 transition-colors duration-150 hover:border-primary hover:bg-primary-50 hover:text-primary disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-(--color-border) disabled:hover:bg-transparent disabled:hover:text-gray-500 cursor-pointer"
   >
     {children}
   </button>
@@ -28,13 +24,13 @@ const Pagination = ({
   const canNext = currentPage < totalPages;
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 text-sm font-semibold absolute bottom-0 left-0 right-0">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 text-sm font-semibold pb-2">
       <p>
-        {total}{' '}
-        {total === 1 ? 'row' : 'rows'}
+        {total === 0 ? `${total}${total}` : total}{' '}
+        {total === 0 ? 'row(s)' : total === 1 ? 'row' : 'rows'}
       </p>
 
-      <div className="flex flex-wrap items-center gap-6">
+      <div className="flex flex-wrap items-center md:gap-6 gap-4">
         {/* Per-page selector */}
         <div className="flex items-center gap-2">
           <label htmlFor="per-page" className="whitespace-nowrap">
@@ -44,8 +40,7 @@ const Pagination = ({
             id="per-page"
             value={perPage}
             onChange={(e) => onPerPageChange(e.target.value)}
-            className="rounded-md border border-(--color-border) bg-white px-2 py-1 text-xs
-                       text-gray-700 focus:outline-none"
+            className="rounded-md border border-(--color-border) bg-white px-2 py-1 text-xs text-gray-700 focus:outline-none"
           >
             {ROWS_PER_PAGE_OPTIONS.map((opt) => (
               <option key={opt} value={opt}>
@@ -69,14 +64,14 @@ const Pagination = ({
             onClick={() => onPageChange(1)}
             disabled={!canPrev}
           >
-            <LuChevronLeft size={14} />
+            <LuChevronsLeft size={14} />
           </NavButton>
           <NavButton
             label="Previous page"
             onClick={() => onPageChange(currentPage - 1)}
             disabled={!canPrev}
           >
-            <LuChevronsLeft size={14} />
+            <LuChevronLeft size={14} />
           </NavButton>
           <NavButton
             label="Next page"

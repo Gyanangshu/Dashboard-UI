@@ -5,6 +5,7 @@ import { FaPlus } from "react-icons/fa6";
 import EmptyState from './EmptyState';
 import Pagination from './Pagination';
 import CreateSideBar from './CreateSideBar';
+import KnowledgeBaseCard from './KnowledgeBaseCard';
 
 const KnowledgeBasePage = () => {
 
@@ -31,27 +32,29 @@ const KnowledgeBasePage = () => {
 
   return (
     <>
-      <div className='h-full relative flex flex-col gap-4'>
-        {/* header */}
-        <div className='flex items-center justify-between'>
-          <h2 className='text-2xl font-bold'>Knowledge Base</h2>
+      <div className='h-full flex flex-col gap-4'>
+        <div className='flex-1 min-h-0'>
+          {/* header */}
+          <div className='flex items-center justify-between flex-wrap gap-4'>
+            <h2 className='text-2xl font-bold'>Knowledge Base</h2>
 
-          <div className='flex items-center gap-3'>
-            <SearchBar variant='page' />
-            <Button type={"button"} click={() => setIsDrawerOpen(true)} icon={<FaPlus size={15} />} label="Create New" />
+            <div className='flex items-center gap-3 flex-wrap'>
+              <SearchBar variant='page' />
+              <Button type={"button"} click={() => setIsDrawerOpen(true)} icon={<FaPlus size={15} />} label="Create New" />
+            </div>
           </div>
+
+          {/* content */}
+          {isEmpty ? (
+            <EmptyState isFiltered={isFiltered} />
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 p-4 border-2 border-(--color-border) rounded-xl mt-6 overflow-y-auto sm:max-h-[88%] max-h-2/3 h-fit shadow">
+              {paginated.map((form) => (
+                <KnowledgeBaseCard key={form.id} form={form} />
+              ))}
+            </div>
+          )}
         </div>
-
-        {/* content */}
-        {isEmpty ? (
-          <EmptyState isFiltered={isFiltered} />
-        ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {paginated.map((form) => (
-              <KBCard key={form.id} form={form} />
-            ))}
-          </div>
-        )}
 
         <Pagination
           total={filteredForms.length}

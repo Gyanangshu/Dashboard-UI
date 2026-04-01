@@ -6,7 +6,7 @@ const EmptyForms = {
   name: '',
   description: '',
   store: 'Qdrant',
-  model: '',
+  model: 'text-embedding-ada-002',
 };
 
 const EmptyErrors = {
@@ -29,13 +29,6 @@ const CreateSideBar = ({ isOpen, onClose, onSubmit }) => {
     setTimeout(() => titleRef.current?.focus(), 50);
   }, [isOpen])
 
-  // close on Escape
-  useEffect(() => {
-    const handler = (e) => { if (e.key === 'Escape') onClose(); };
-    document.addEventListener('keydown', handler);
-    return () => document.removeEventListener('keydown', handler);
-  }, [onClose]);
-
   // to prevent body scroll while open
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden'
@@ -43,8 +36,11 @@ const CreateSideBar = ({ isOpen, onClose, onSubmit }) => {
     return () => { document.body.style.overflow = '' }
   }, [isOpen])
 
-  const handleChange = (field, e) => {
-    setForm((prev) => ({ ...prev, [field]: e.target.value }));
+  const handleChange = (field) => (e) => {
+    setForm((prev) => ({
+      ...prev,
+      [field]: e.target.value
+    }));
 
     // clearing errors as user types
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: '' }))
@@ -83,7 +79,7 @@ const CreateSideBar = ({ isOpen, onClose, onSubmit }) => {
       {/* Backdrop */}
       <div
         onClick={onClose}
-        className={`absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0'}`}
+        className={`absolute inset-0 bg-black/40 transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0'}`}
       />
 
       {/* side bar main */}
@@ -104,16 +100,31 @@ const CreateSideBar = ({ isOpen, onClose, onSubmit }) => {
           </button>
         </div>
 
-        <form className="flex flex-col justify-between flex-1 overflow-y-auto px-6 py-5 text-sm">
+        <form className="flex flex-col justify-between flex-1 overflow-y-auto px-6 py-5 text-sm" onSubmit={handleSubmit}>
           <div className='flex flex-col gap-5'>
             <div className='flex flex-col gap-1.5'>
               <label htmlFor="name" className='font-medium'>Name (Cannot be edited later) <span className="ml-1 text-red-500">*</span></label>
-              <input type="text" className='border border-(--color-border) rounded-lg py-2 px-3 focus:outline-2 focus:outline-(--color-primary)' placeholder='Name' />
+              <input
+                type="text"
+                className={`border rounded-lg py-2 px-3 focus:outline-2 ${errors.name ? 'border-2 border-red-500 focus:outline-red-500' : 'border-(--color-border) focus:outline-(--color-primary)'}`}
+                placeholder='Name'
+
+                name={"name"}
+                value={form.name}
+                onChange={handleChange('name')}
+              />
+              {errors.name && <p className='text-red-500 text-xs mt-1'>{errors.name}</p>}
             </div>
 
             <div className='flex flex-col gap-1.5'>
               <label htmlFor="description" className='font-medium'>Description</label>
-              <textarea rows={4} className='border border-(--color-border) rounded-lg py-2 px-3 focus:outline-2 focus:outline-(--color-primary)' placeholder='Description' />
+              <textarea
+                rows={4}
+                className='border border-(--color-border) rounded-lg py-2 px-3 focus:outline-2 focus:outline-(--color-primary)'
+                placeholder='Description'
+                value={form.description}
+                onChange={handleChange('description')}
+              />
             </div>
 
             <div className='flex flex-col gap-1.5'>
@@ -132,7 +143,7 @@ const CreateSideBar = ({ isOpen, onClose, onSubmit }) => {
           </div>
 
           <div className='flex justify-end'>
-            <Button label={"Create"} style={"w-fit"} type={"submit"} onClick={handleSubmit}/>
+            <Button label={"Create"} style={"w-fit"} type={"submit"} />
           </div>
         </form>
 
