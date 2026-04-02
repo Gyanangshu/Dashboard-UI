@@ -33,7 +33,7 @@ const TopBar = () => {
             <div className='border-b border-gray-100 bg-linear-to-r from-secondary via-[#2b2669] to-secondary lg:hidden mt-2 px-2 rounded-xl'>
                 <div className='flex items-center justify-between h-14'>
                     <div className="flex items-center gap-1.5">
-                        <img className="h-6 w-7 hidden xs:block " src={Logo} alt="Logo" />
+                        <img className="h-6 w-7 hidden xs:block" src={Logo} alt="Logo" />
                         <p className="text-2xl font-semibold text-white md:block hidden">Worcspace</p>
                         <Badge />
                     </div>

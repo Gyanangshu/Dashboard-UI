@@ -24,7 +24,7 @@ const Pagination = ({
   const canNext = currentPage < totalPages;
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 text-sm font-semibold">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 text-sm font-semibold xs:mt-4">
       <p>
         {total === 0 ? `${total}${total}` : total}{' '}
         {total === 0 ? 'row(s)' : total === 1 ? 'row' : 'rows'}

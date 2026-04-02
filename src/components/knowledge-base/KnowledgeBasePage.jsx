@@ -58,7 +58,7 @@ const KnowledgeBasePage = () => {
           {isEmpty ? (
             <EmptyState isFiltered={isFiltered} />
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 p-4 border-2 border-(--color-border) rounded-xl mt-6 overflow-y-auto sm:max-h-[88%] max-h-3/4 h-fit shadow">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 p-4 border-2 border-(--color-border) rounded-xl mt-6 overflow-y-auto sm:max-h-[88%] max-h-3/4 xxs:max-h-[60%] h-fit shadow">
               {paginated.map((form) => (
                 <KnowledgeBaseCard key={form.id} form={form} onEdit={openEditDrawer} onDelete={deleteForm} />
               ))}

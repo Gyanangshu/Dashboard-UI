@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-@custom-variant xs (@media (width >=375px));
+@custom-variant xs (@media (width > 376px));
+@custom-variant xxs (@media (width <= 376px));
 
 @theme inline {
   --color-primary: #4F46E5;
