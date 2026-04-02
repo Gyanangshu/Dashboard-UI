@@ -97,7 +97,7 @@ const TopBar = () => {
                         onClick={() => setIsOpen(false)}
                         aria-label="Close navigation"
                         className="absolute right-3 top-3.5 z-10 flex h-8 w-8 items-center justify-center
-                       rounded-lg text-(--text-foreground) transition hover:bg-gray-200 hover:text-gray-700 cursor-pointer"
+                       rounded-lg text-foreground transition hover:bg-gray-200 hover:text-gray-700 cursor-pointer"
                     >
                         <IoClose size={18} />
                     </button>

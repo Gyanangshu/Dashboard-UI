@@ -58,10 +58,10 @@ const KnowledgeBaseCard = ({ form, onEdit, onDelete }) => {
             )}
           </div>
         </div>
-        <p className="font-medium text-(--text-foreground) line-clamp-3 text-sm">{description}</p>
+        <p className="font-medium text-foreground line-clamp-3 text-sm">{description}</p>
       </div>
       <div className="border-t-2 pt-3 border-(--color-border) text-sm font-medium">
-        <p className="text-(--text-foreground)">Created On: <span className="text-black">{formattedDate}</span></p>
+        <p className="text-foreground">Created On: <span className="text-black">{formattedDate}</span></p>
       </div>
     </div>
   )

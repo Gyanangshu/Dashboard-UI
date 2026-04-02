@@ -15,7 +15,7 @@ const Sidebar = ({ onNavClick }) => {
     <aside className="bg-white flex flex-col h-full w-64 shrink-0 border-r-2 border-(--color-border) py-8 px-4 gap-4 overflow-y-auto">
       {/* PROJECT NavLinks */}
       <nav>
-        <p className="text-xs font-semibold uppercase text-(--text-foreground) mb-2.5">
+        <p className="text-xs font-semibold uppercase text-foreground mb-2.5">
           My Projects
         </p>
         {MyProjectNavLinks.map((item) => (
@@ -36,7 +36,7 @@ const Sidebar = ({ onNavClick }) => {
 
       {/* ORCHESTRATOR NavLinks */}
       <nav>
-        <p className="text-xs font-semibold uppercase text-(--text-foreground) mb-2.5">
+        <p className="text-xs font-semibold uppercase text-foreground mb-2.5">
           Orchestrator
         </p>
         {OrchestratorNavLinks.map((item) => (
@@ -57,7 +57,7 @@ const Sidebar = ({ onNavClick }) => {
 
       {/* ADMIN NavLinks */}
       <nav>
-        <p className="text-xs font-semibold uppercase text-(--text-foreground) mb-2.5">
+        <p className="text-xs font-semibold uppercase text-foreground mb-2.5">
           Admin
         </p>
         {AdminNavLinks.map((item) => (
