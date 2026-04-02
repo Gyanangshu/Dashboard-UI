@@ -10,13 +10,9 @@ import KnowledgeBaseCard from './KnowledgeBaseCard';
 const KnowledgeBasePage = () => {
 
   const {
-    useForms,
     isDrawerOpen,
-    setIsDrawerOpen,
-    currentPage,
     setCurrentPage,
     perPage,
-    setPerPage,
     search,
     setSearch,
     paginated,
@@ -24,11 +20,25 @@ const KnowledgeBasePage = () => {
     totalPages,
     page,
     addForm,
-    handlePerPageChange
+    handlePerPageChange,
+    openCreateDrawer,
+    editingForm,
+    editForm,
+    deleteForm,
+    openEditDrawer,
+    closeDrawer
   } = useKnowledgeBase();
 
   const isEmpty = filteredForms.length === 0;
   const isFiltered = search.trim().length > 0;
+
+  const handleSubmit = (data) => {
+    if (editingForm) {
+      editForm(data);
+    } else {
+      addForm(data);
+    }
+  };
 
   return (
     <>
@@ -39,8 +49,8 @@ const KnowledgeBasePage = () => {
             <h2 className='text-2xl font-bold'>Knowledge Base</h2>
 
             <div className='flex items-center gap-3 flex-wrap'>
-              <SearchBar variant='page' />
-              <Button type={"button"} click={() => setIsDrawerOpen(true)} icon={<FaPlus size={15} />} label="Create New" />
+              <SearchBar variant='page' type={'search'} value={search} onChange={(e) => setSearch(e.target.value)} />
+              <Button type={"button"} click={openCreateDrawer} icon={<FaPlus size={15} />} label="Create New" />
             </div>
           </div>
 
@@ -48,9 +58,9 @@ const KnowledgeBasePage = () => {
           {isEmpty ? (
             <EmptyState isFiltered={isFiltered} />
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 p-4 border-2 border-(--color-border) rounded-xl mt-6 overflow-y-auto sm:max-h-[88%] max-h-2/3 h-fit shadow">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 p-4 border-2 border-(--color-border) rounded-xl mt-6 overflow-y-auto sm:max-h-[88%] max-h-3/4 h-fit shadow">
               {paginated.map((form) => (
-                <KnowledgeBaseCard key={form.id} form={form} />
+                <KnowledgeBaseCard key={form.id} form={form} onEdit={openEditDrawer} onDelete={deleteForm} />
               ))}
             </div>
           )}
@@ -68,11 +78,12 @@ const KnowledgeBasePage = () => {
 
       <CreateSideBar
         isOpen={isDrawerOpen}
-        onClose={() => setIsDrawerOpen(false)}
-        onSubmit={addForm}
+        onClose={closeDrawer}
+        onSubmit={handleSubmit}
+        editingForm={editingForm}
       />
     </>
   )
 }
 
-export default KnowledgeBasePage
+export default KnowledgeBasePage;

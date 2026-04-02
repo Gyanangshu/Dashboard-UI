@@ -9,6 +9,7 @@ const searchBarWrapper = cva(
       variant: {
         header: "bg-[#423c7a] rounded-xl px-3 py-2 w-96 text-white",
         page: "bg-white rounded-lg px-3 py-2 w-60 border border-gray-300 shadow",
+        topbar: "bg-[#423c7a] rounded-xl px-3 py-2 w-72 text-white"
       },
     },
     defaultVariants: {
@@ -17,8 +18,8 @@ const searchBarWrapper = cva(
   }
 );
 
-const SearchBar = ({ variant = "header" }) => {
-  const isHeader = variant === "header";
+const SearchBar = ({ variant = "header", type, onChange, value }) => {
+  const isHeader = variant === "header" || variant === "topbar";
 
   return (
     <div className={searchBarWrapper({ variant })}>
@@ -28,9 +29,11 @@ const SearchBar = ({ variant = "header" }) => {
       />
 
       <input
-        type="text"
+        type={type || "text"}
+        value={value}
         className="ml-7 bg-transparent placeholder:text-gray-400 focus:outline-none w-full mt-0.5"
         placeholder="Search..."
+        onChange={onChange}
       />
 
       {isHeader && (
@@ -42,4 +45,4 @@ const SearchBar = ({ variant = "header" }) => {
   );
 };
 
-export default SearchBar
+export default SearchBar;

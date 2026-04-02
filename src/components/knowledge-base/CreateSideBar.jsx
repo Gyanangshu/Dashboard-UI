@@ -15,26 +15,26 @@ const EmptyErrors = {
   model: ''
 };
 
-const CreateSideBar = ({ isOpen, onClose, onSubmit }) => {
+const CreateSideBar = ({ isOpen, onClose, onSubmit, editingForm }) => {
   const [form, setForm] = useState(EmptyForms);
   const [errors, setErrors] = useState(EmptyErrors);
   const titleRef = useRef(null);
+  const isEditMode = !!editingForm;
 
   useEffect(() => {
     if (!isOpen) return;
     //code's working fine. Might be an eslint error, will fix later
-    setForm(EmptyForms);
+    // eslint-disable-next-line
+    setForm(editingForm ? {
+      name: editingForm.name,
+      description: editingForm.description,
+      store: editingForm.store,
+      model: editingForm.model,
+    } : EmptyForms);
+
     setErrors(EmptyErrors);
-
     setTimeout(() => titleRef.current?.focus(), 50);
-  }, [isOpen])
-
-  // to prevent body scroll while open
-  useEffect(() => {
-    document.body.style.overflow = isOpen ? 'hidden'
-      : '';
-    return () => { document.body.style.overflow = '' }
-  }, [isOpen])
+  }, [isOpen, editingForm]);
 
   const handleChange = (field) => (e) => {
     setForm((prev) => ({
@@ -86,15 +86,15 @@ const CreateSideBar = ({ isOpen, onClose, onSubmit }) => {
       <div
         className={`absolute right-0 top-0 flex h-full w-full max-w-lg flex-col bg-white shadow-2xl transition-transform duration-300 ease-out rounded-l-xl ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
       >
-        <div className="flex items-center justify-between border-b-2 border-(--color-border) py-4 px-6">
+        <div className="flex items-center justify-between border-b-2 border-border py-4 px-6">
           <div>
-            <h2 className="text-lg font-semibold text-gray-800">Create New Knowledge Base</h2>
-            <p className="text-sm text-(--text-foreground)">Best for quick answers from documents, websites and text files.</p>
+            <h2 className="text-lg font-semibold text-gray-800">{isEditMode ? 'Edit Knowledge Base' : 'Create New Knowledge Base'}</h2>
+            <p className="text-sm text-foreground">Best for quick answers from documents, websites and text files.</p>
           </div>
           <button
             onClick={onClose}
             aria-label="Close drawer"
-            className=" rounded-lg text-(--text-foreground) transition hover:bg-gray-200 hover:text-gray-700 cursor-pointer"
+            className=" rounded-lg text-foreground transition hover:bg-gray-200 hover:text-gray-700 cursor-pointer"
           >
             <IoClose size={18} />
           </button>
@@ -106,13 +106,15 @@ const CreateSideBar = ({ isOpen, onClose, onSubmit }) => {
               <label htmlFor="name" className='font-medium'>Name (Cannot be edited later) <span className="ml-1 text-red-500">*</span></label>
               <input
                 type="text"
-                className={`border rounded-lg py-2 px-3 focus:outline-2 ${errors.name ? 'border-2 border-red-500 focus:outline-red-500' : 'border-(--color-border) focus:outline-(--color-primary)'}`}
+                className={`border rounded-lg py-2 px-3 focus:outline-2 ${isEditMode ? 'bg-gray-50 text-gray-400 cursor-not-allowed border-(--color-border)' : errors.name ? 'border-2 border-red-500 focus:outline-red-500' : 'border-(--color-border) focus:outline-(--color-primary)'}`}
                 placeholder='Name'
-
                 name={"name"}
                 value={form.name}
                 onChange={handleChange('name')}
               />
+              {isEditMode && (
+                <p className="text-xs text-gray-400">Name cannot be edited after creation.</p>
+              )}
               {errors.name && <p className='text-red-500 text-xs mt-1'>{errors.name}</p>}
             </div>
 
@@ -120,7 +122,7 @@ const CreateSideBar = ({ isOpen, onClose, onSubmit }) => {
               <label htmlFor="description" className='font-medium'>Description</label>
               <textarea
                 rows={4}
-                className='border border-(--color-border) rounded-lg py-2 px-3 focus:outline-2 focus:outline-(--color-primary)'
+                className='border border-border rounded-lg py-2 px-3 focus:outline-2 focus:outline-primary'
                 placeholder='Description'
                 value={form.description}
                 onChange={handleChange('description')}
@@ -129,21 +131,21 @@ const CreateSideBar = ({ isOpen, onClose, onSubmit }) => {
 
             <div className='flex flex-col gap-1.5'>
               <label htmlFor="name" className='font-medium'>Vector Store <span className="ml-1 text-red-500">*</span></label>
-              <select className='border border-(--color-border) rounded-lg py-2 px-3 focus:outline-2 focus:outline-(--color-primary)' >
+              <select className='border border-border rounded-lg py-2 px-3 focus:outline-2 focus:outline-primary' >
                 <option value="Qdrant">Qdrant</option>
               </select>
             </div>
 
             <div className='flex flex-col gap-1.5'>
               <label htmlFor="name" className='font-medium'>LLM Embedding Model <span className="ml-1 text-red-500">*</span></label>
-              <select className='border border-(--color-border) rounded-lg py-2 px-3 focus:outline-2 focus:outline-(--color-primary)' >
+              <select className='border border-border rounded-lg py-2 px-3 focus:outline-2 focus:outline-primary' >
                 <option value="text-embedding-ada-002">text-embedding-ada-002</option>
               </select>
             </div>
           </div>
 
           <div className='flex justify-end'>
-            <Button label={"Create"} style={"w-fit"} type={"submit"} />
+            <Button label={isEditMode ? 'Save Changes' : 'Create'} style={"w-fit"} type={"submit"} />
           </div>
         </form>
 

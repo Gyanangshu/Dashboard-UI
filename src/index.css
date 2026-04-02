@@ -1,11 +1,15 @@
 @import "tailwindcss";
 
+@custom-variant xs (@media (width >=375px));
+
 @theme inline {
   --color-primary: #4F46E5;
   --color-secondary: #1E1B4B;
   --text-foreground: #9e9e9e;
   --text-heading-size: 1.25rem;
   --color-border: #e5e7eb;
+  --color-hover-background: #edecfa;
+  --color-header-icon-background: #1b2f6c;
 }
 
 @layer base {
@@ -15,7 +19,6 @@
   *::after {
     box-sizing: border-box;
   }
-
 
   html,
   body,
@@ -44,22 +47,11 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #D1D5DB;
+    background: transparent;
     border-radius: 99px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #9CA3AF;
+    background: transparent;
   }
-
-  /* Remove number input spinners */
-  input[type='number']::-webkit-inner-spin-button,
-  input[type='number']::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-
-  input[type='number'] {
-    -moz-appearance: textfield;
-  }
-}
+};
