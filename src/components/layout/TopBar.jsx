@@ -28,8 +28,6 @@ const TopBar = () => {
         return () => { document.body.style.overflow = ''; };
     }, [isOpen]);
 
-    console.log(toggleSearch)
-
     return (
         <>
             <div className='border-b border-gray-100 bg-linear-to-r from-secondary via-[#2b2669] to-secondary lg:hidden mt-2 px-2 rounded-xl'>
